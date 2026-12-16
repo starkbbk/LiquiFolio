@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Icon, Socials } from './Controls'
+import Crossing from './Crossing'
+import { makeWalk } from './walk'
 import Monitor from './Monitor'
 
 const featured = [
@@ -36,16 +38,22 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
     const [work, second, about, end] = ['projects','descent','about','contact'].map(byId)
     const [sky, birds, sun, intro, studio, desk, copy, station, flare] =
       ['sky','birds','sun','intro','studio','desk','copy','station','flare'].map(key=>view.querySelector('.'+key).style)
-    let tick = 0, height, first, stride, aboutY, endY, previous, lastIndex, lastIntro, lastContact
+    const movie = view.querySelector('.cut video')
+    const cut = movie.parentElement
+    const walk = makeWalk(view)
+    const title = view.querySelector('h1').style
+    const summary = view.querySelector('.summary').style
+    let cycles
+    let tick = 0, height, first, stride, aboutY, githubY, endY, previous, lastIndex, lastIntro, lastContact
     function update() {
       tick = 0
       const y = window.scrollY
       const trip = Math.min(1,Math.max(0,y/first))
-      const leaving = smooth(trip/.84)
-      const approaching = smooth((trip-.24)/.76)
+      const leaving = smooth(trip/.23)
+      const approaching = smooth((trip-.84)/.16)
       const slide = (y-first)/stride
       const idx = Math.max(0, Math.min(2, Math.floor(slide + .5)))
-      const chapter = y>=endY-height*.42?3:y>=aboutY-height*.41?2:trip>=.59?1:0
+      const chapter = y>=endY-height*.42?3:y>=aboutY-height*.41?2:y>=githubY-height*.45?4:trip>=.88?1:0
       if (chapter!==previous) {
         setChapter(chapter)
         previous = chapter
@@ -54,18 +62,30 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
         setIndex(idx)
         lastIndex = idx
       }
-      const t = reduced ? +(trip>=.59) : trip
+      const t = reduced ? +(trip>=.88) : trip
       if (lastIntro!==t) {
         lastIntro = t
         const p = reduced ? 0 : leaving
+        const visibility = smooth((trip-.108)/.106)*(1-smooth((trip-.49)/.11))
+        walk(limit((trip-.1)/.50), reduced ? 0 : visibility,cycles)
+        const movieTime = limit((trip-.49)/.42)
+        const zoom = smooth((trip-.63)/.29)
+        cut.style.opacity = reduced?0:smooth((trip-.48)/.095)*(1-smooth((trip-.82)/.14))
+        cut.style.transform = 'scale('+(1+zoom*1.65)+')'
+        if (!reduced && trip>.2 && trip<.98) {
+          if (!movie.src) { movie.preload = 'auto'; movie.src='/studio-loop.mp4'; movie.load() }
+          if (movie.readyState>0 && Math.abs(movie.currentTime-movieTime*7.7)>.055) movie.currentTime=movieTime*7.7
+        }
+        title.transform = 'translateX('+(-p*24)+'%)'
+        summary.transform = 'translateX('+(-p*45)+'%)'
         sky.transform = 'translate3d('+round(-p*14)+'%, '+round(4*p)+'%,0) scale('+round(1+1.12*p*p)+')'
         birds.transform = 'translate3d('+round(-p*39)+'%,'+round(-p*21)+'%,0) scale('+round(1+p*2.9)+')'
         sun.opacity = round(.4+p*.6)
         intro.transform = 'translate3d(0,'+round(-p*27)+'%,0)'
-        intro.opacity = reduced ? 1-t : round(1-smooth(trip/.41))
-        studio.opacity = reduced ? t : round(smooth((trip-.42)/.36))
-        flare.opacity = reduced ? 0 : round(smooth((trip-.15)/.46)*(1-smooth((trip-.61)/.31)))
-        const arrival = reduced ? t : smooth((trip-.61)/.39)
+        intro.opacity = reduced ? 1-t : round(1-smooth(trip/.15))
+        studio.opacity = reduced ? t : round(smooth((trip-.81)/.125))
+        flare.opacity = reduced ? 0 : round(smooth((trip-.04)/.12)*(1-smooth((trip-.16)/.1)))
+        const arrival = reduced ? t : smooth((trip-.89)/.11)
         copy.transform = reduced ? 'none' : 'translate3d(0,'+round((1-arrival)*19)+'%,0)'
         copy.opacity = round(arrival)
       }
@@ -85,13 +105,16 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
     }
     function measure() {
       height = document.documentElement.clientHeight
+      cycles = Math.max(2, innerWidth*.75/(view.querySelector('.walker').clientHeight*132/291))
       first = work.offsetTop
       stride = second.offsetTop-first
+      githubY = byId('github').getBoundingClientRect().top + window.scrollY
       aboutY = about.getBoundingClientRect().top + window.scrollY
       endY = end.getBoundingClientRect().top + window.scrollY
       lastIntro = -1
       queue()
     }
+    movie.addEventListener("loadedmetadata", measure)
     const observer = new ResizeObserver(measure)
     observer.observe(view)
     window.addEventListener('resize', measure)
@@ -102,6 +125,7 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
       if (target && window.scrollY===0) target.scrollIntoView({behavior:'instant'})
     }
     return () => {
+      movie.removeEventListener("loadedmetadata", measure)
       observer.disconnect()
       window.removeEventListener('resize', measure)
       window.removeEventListener('scroll', queue)
@@ -176,7 +200,7 @@ function Projects({index,hidden}) {
         <div className="switch">
           <button className="circle back" onClick={()=>select(index-1)} aria-label="Previous project"><Icon name="arrow"/></button>
           <button className="circle" onClick={()=>select(index+1)} aria-label="Next project"><Icon name="arrow"/></button>
-          <span className="progress"/><span className="micro">{project.type}</span>
+          <a className="studio-link micro" href="/studio">Project studio ↗</a>
         </div>
       </div>
     </div>
@@ -200,6 +224,8 @@ export default function Story({root, chapter, setChapter, reduced}) {
           <Atmosphere/>
         </div>
       </div>
+      <Crossing/>
+      <div className="cut" aria-hidden="true"><video muted playsInline preload="none"/></div>
       <Intro hidden={chapter!==0}/>
       <Projects index={index} hidden={chapter===0 || chapter===3}/>
       <div className="flare" aria-hidden="true"/>

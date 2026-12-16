@@ -1,1 +1,1 @@
-export const chapters = [['home', 'Home'], ['projects', 'Work'], ['about', 'About'], ['contact', 'Contact']]
+export const chapters = [['home', 'Home'], ['projects', 'Work'], ['github', 'GitHub'], ['about', 'About'], ['contact', 'Contact']]

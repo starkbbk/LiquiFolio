@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Atlas, Coding } from './Atlas'
+import Lab from './Lab'
 import Story from './Story'
 import { chapters } from './chapters'
 import { Nav, Icon, Socials } from './Controls'
@@ -11,13 +13,10 @@ const archive = [
   ['EdgeViewer', 'An Android camera viewer that detects edges in C++ and renders them with OpenGL ES.', 'OpenCV', 'EdgeViewer'],
 ]
 
-function About() {
+function About({reduced}) {
   return <section id="about" className="about wrap" aria-labelledby="about-title">
     <div className="bio">
-      <figure className="portrait reveal">
-        <img src="/shivanand.webp" width="720" height="720" loading="lazy" alt="Shivanand Verma"/>
-        <figcaption className="micro"><span className="pin"/> Kanpur, India</figcaption>
-      </figure>
+      <Coding reduced={reduced}/>
       <div className="bio-copy reveal">
         <p className="kicker">About me</p>
         <h2 id="about-title">Hi, I’m Shivanand<span>.</span></h2>
@@ -80,7 +79,7 @@ function Contact() {
   </footer>
 }
 
-function App() {
+function Portfolio() {
   const root = useRef(null)
   const [chapter,setChapter] = useState(0)
   const [reduced,setReduced] = useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -99,25 +98,42 @@ function App() {
     root.current.querySelectorAll('.reveal').forEach(el=>reveal.observe(el))
     return () => { reveal.disconnect(); media.removeEventListener('change',update) }
   },[])
+  const current = [0,1,3,4,2][chapter]
+  function toggleMotion(){
+    const marker=document.getElementById('projects')
+    const start=marker.offsetTop
+    const offset=scrollY-start
+    setReduced(!reduced)
+    requestAnimationFrame(()=>{
+      const target=marker.offsetTop
+      const top=offset>=0?target+offset:Math.min(1,window.scrollY/start)*target
+      window.scrollTo({top,behavior:'instant'})
+    })
+  }
   return <div ref={root} className={reduced?'page reduced':'page'} data-chapter={chapter}>
     <a href="#projects" className="skip">Skip to work</a>
-    <Nav active={chapter}/>
+    <Nav active={current}/>
     <main>
       <Story root={root} chapter={chapter} setChapter={setChapter} reduced={reduced}/>
-      <About/>
+      <Atlas/>
+      <About reduced={reduced}/>
     </main>
     <Contact/>
     <aside className="scene-tools" aria-label="Animation controls">
       <div className="segments">
-        <span>0{chapter+1}</span>
-        {chapters.map(([id,label],i)=><a key={id} href={'#'+id} aria-label={label} aria-current={i===chapter?'location':undefined}/>)}
-        <span>04</span>
+        <span>0{current+1}</span>
+        {chapters.map(([id,label],i)=><a key={id} href={'#'+id} aria-label={label} aria-current={i===current?'location':undefined}/>)}
+        <span>05</span>
       </div>
-      <button type="button" className="circle motion" aria-label={reduced?'Enable motion':'Reduce motion'} title={reduced?'Enable motion':'Reduce motion'} onClick={()=>setReduced(!reduced)}>
+      <button type="button" className="circle motion" aria-label={reduced?'Enable motion':'Reduce motion'} title={reduced?'Enable motion':'Reduce motion'} onClick={toggleMotion}>
         <Icon name={reduced?'play':'pause'} size={14}/>
       </button>
     </aside>
   </div>
 }
 
-export default App
+export default function App(){
+  const route = location.pathname.replace(/\/$/, '')
+  if(route==='/github'||route==='/studio') return <Lab city={route==='/github'}/>
+  return <Portfolio/>
+}

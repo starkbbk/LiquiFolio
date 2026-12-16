@@ -10,4 +10,8 @@ Use Node 22.12 or newer. Install dependencies with `npm ci`, then run `npm run d
 
 ## Content
 
-The three featured projects are in `src/Story.jsx` with matching screen graphics in `src/Monitor.jsx`. Additional projects and bio details live in `src/App.jsx`. The artwork and headshot are optimized WebP files in `public/`.
+The three featured projects are in `src/Story.jsx` with matching screen graphics in `src/Monitor.jsx`. Additional projects and bio details live in `src/App.jsx`. The illustrations and short coding video are served from `public/`.
+
+## Interactive scenes
+
+The walking pose follows scroll distance using a two-link leg solver. The coding scene scrubs a muted MP4. Motion reduction skips both transitions. The contribution sculpture at `/github` uses a fixed 52-week snapshot in `src/year.json` ending on 15 December 2026. Each entry is a daily contribution count, oldest first. The graphic encodes heights with a square-root scale. The interactive project gallery is at `/studio`.
