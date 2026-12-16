@@ -1,18 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Atlas, Coding } from './Atlas'
 import Lab from './Lab'
+import Gallery from './Gallery'
 import Story from './Story'
 import { chapters } from './chapters'
 import { Nav, Icon, Socials } from './Controls'
 
 const email = 'starkbbk@gmail.com'
-const archive = [
-  ['Lean Quorum', 'Proofs of voting safety under Byzantine faults, including weighted votes and an executable collector.', 'Lean 4', 'lean-quorum'],
-  ['ShopAssist', 'A cost study comparing a single model call with a multi-step agent on five support tickets.', 'Python', 'intern-assignment-llm-cost-optimization'],
-  ['AI Tutor Screener', 'A voice interview prototype with spoken questions and browser speech fallback.', 'Next.js', 'AI-Tutor-Screener'],
-  ['EdgeViewer', 'An Android camera viewer that detects edges in C++ and renders them with OpenGL ES.', 'OpenCV', 'EdgeViewer'],
-]
-
 function About({reduced}) {
   return <section id="about" className="about wrap" aria-labelledby="about-title">
     <div className="bio">
@@ -28,19 +22,6 @@ function About({reduced}) {
         </div>
       </div>
     </div>
-    <section className="archive" aria-labelledby="more">
-      <div className="row-heading">
-        <h2 id="more">More work<span>.</span></h2>
-        <a href="https://github.com/starkbbk?tab=repositories" target="_blank" rel="noreferrer">All repositories <Icon name="out" size={16}/></a>
-      </div>
-      {archive.map(([title,description,stack,repo],i)=>
-        <a key={repo} className="archive-item reveal" target="_blank" rel="noreferrer" href={'https://github.com/starkbbk/'+repo}>
-          <span className="micro">0{i+1}</span><h3>{title}</h3><span className="detail">{description}</span>
-          <span className="stack micro">{stack}</span><Icon name="out" size={23}/>
-        </a>
-      )}
-      <p className="credit">Both Lean projects were built with AI assistance. Each repository includes a reproducible proof audit.</p>
-    </section>
   </section>
 }
 
@@ -83,9 +64,25 @@ function Portfolio() {
   const root = useRef(null)
   const [chapter,setChapter] = useState(0)
   const [reduced,setReduced] = useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // Shortening the intro changes the position of everything below it.
+  // Preserve the same project for both system and in-page motion changes.
+  const position = useRef(null)
+  const changeMotion = useCallback(next=>{
+    const start=document.getElementById('projects').offsetTop
+    position.current={start,y:window.scrollY}
+    setReduced(next)
+  },[])
+  useLayoutEffect(()=>{
+    if(!position.current) return
+    const {start,y}=position.current
+    position.current=null
+    const target=document.getElementById('projects').offsetTop
+    const top=y>=start ? target+(y-start) : (y/start)*target
+    window.scrollTo({top,behavior:'instant'})
+  },[reduced])
   useEffect(()=>{
     const media = matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(media.matches)
+    const update = () => changeMotion(media.matches)
     media.addEventListener('change',update)
     const reveal = new IntersectionObserver(entries=>{
       for (const entry of entries) {
@@ -97,25 +94,15 @@ function Portfolio() {
     },{threshold:.08})
     root.current.querySelectorAll('.reveal').forEach(el=>reveal.observe(el))
     return () => { reveal.disconnect(); media.removeEventListener('change',update) }
-  },[])
+  },[changeMotion])
   const current = [0,1,3,4,2][chapter]
-  function toggleMotion(){
-    const marker=document.getElementById('projects')
-    const start=marker.offsetTop
-    const offset=scrollY-start
-    setReduced(!reduced)
-    requestAnimationFrame(()=>{
-      const target=marker.offsetTop
-      const top=offset>=0?target+offset:Math.min(1,window.scrollY/start)*target
-      window.scrollTo({top,behavior:'instant'})
-    })
-  }
   return <div ref={root} className={reduced?'page reduced':'page'} data-chapter={chapter}>
     <a href="#projects" className="skip">Skip to work</a>
     <Nav active={current}/>
     <main>
       <Story root={root} chapter={chapter} setChapter={setChapter} reduced={reduced}/>
       <Atlas/>
+      <Gallery reduced={reduced}/>
       <About reduced={reduced}/>
     </main>
     <Contact/>
@@ -125,7 +112,7 @@ function Portfolio() {
         {chapters.map(([id,label],i)=><a key={id} href={'#'+id} aria-label={label} aria-current={i===current?'location':undefined}/>)}
         <span>05</span>
       </div>
-      <button type="button" className="circle motion" aria-label={reduced?'Enable motion':'Reduce motion'} title={reduced?'Enable motion':'Reduce motion'} onClick={toggleMotion}>
+      <button type="button" className="circle motion" aria-label={reduced?'Enable motion':'Reduce motion'} title={reduced?'Enable motion':'Reduce motion'} onClick={()=>changeMotion(!reduced)}>
         <Icon name={reduced?'play':'pause'} size={14}/>
       </button>
     </aside>

@@ -1,0 +1,61 @@
+.imac {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 772/558;
+  perspective: 1150px;
+  --metal: linear-gradient(112deg,#ffc598,#f6e5d5 6%,#e8e5e0 22%,#c7cbd2 55%,#b0b9ca 87%,#e7ecff);
+}
+.desk-plane .imac {position:absolute; left:54.8958%; top:12.575%; width:40.2083%}
+.mac-case,.mac-glass,.mac-base,.mac-neck,.mac-mark,.mac-camera,.screen {position:absolute}
+.mac-base {
+  bottom:.65%; left:32.45%; width:35.1%; height:4.55%;
+  border-radius:4px; transform:rotateX(30deg); transform-origin:bottom;
+  clip-path: polygon(6% 0,94% 0,100% 77%,100% 98%,99% 100%,1% 100%,0 98%,0 77%);
+  background:linear-gradient(0deg,#353441,#8f92a2 16%,#fff5e6 21%,transparent 26%,#1512219c),var(--metal);
+}
+.imac:before {
+  position:absolute;content:'';left:27%;right:27%;height:5%;bottom:-1%;
+  background:radial-gradient(ellipse closest-side,#000 10%,#000a 62%,transparent);
+}
+.mac-neck {
+  left:42.4%; width:15.2%; height:17%; bottom:1.68%;
+  clip-path:polygon(14% 0,86% 0,90% 77%,93% 84%,100% 99%,0 99%,7% 84%,10% 77%);
+  background:linear-gradient(90deg,#ffcf9a55,transparent 30%,#5a66833b),
+    linear-gradient(#363139 12%,#696874 34%,#a5a4a8 55%,#d9d9dd 77%,#f4ede4 84%,#adafb7 93%,#ceccd1);
+}
+.mac-case {
+  transform-origin:50% 96%;
+  inset:0 0 11.1%; border-radius:2.4% / 3.74%; overflow:hidden;
+  box-shadow:0 1px 1px #fbe7ce inset,0 2px 0 #697282,0 3px 7px #101222a8;
+  background:linear-gradient(0deg,#43445738,transparent 9%),var(--metal);
+}
+.mac-glass {
+  inset:.33% .23% 11.8%; border-radius:2.15% 2.15% 0 0 / 3.66% 3.66% 0 0;
+  background:linear-gradient(112deg,#292228,#090a0e 39%,#0f111c 87%,#242838);
+  box-shadow:0 1px #fff6;
+}
+.mac-camera {
+  width:1.1%; aspect-ratio:1; border-radius:50%; left:49.45%; top:1.6%;
+  background:radial-gradient(circle at 60% 35%,#99c3ee,#152d48 20%,#060711 56%,#464450 80%);
+}
+.mac-mark {width:4.3%;bottom:2.2%;left:47.85%;fill:#252634;filter:drop-shadow(0 1px 0 #fff9)}
+.screen {
+  inset:4.92% 2.52% 3.58%; overflow:hidden; isolation:isolate;
+  background:#091425; box-shadow:0 0 20px #64a5ff1c;
+}
+.screen>div {width:100%;height:100%;animation:load-screen .55s ease both}
+.mac-glass:after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,#ffbb8f15,transparent 40%,#d6edff0f 50%,transparent 60%);
+  background-size:240% 100%;
+  animation:reflection 12s ease-in-out alternate infinite;
+}
+@keyframes reflection {from{background-position:100%}to{background-position:0}}
+@keyframes load-screen {from{opacity:.25;transform:scale(.976)}}
+.display {perspective:1450px; transform:rotateY(-9deg);transition:transform .65s}
+.display:hover {transform:rotateY(0deg)}
+.display .imac {filter:drop-shadow(0 26px 24px #0008)}
+.display .mac-case {transition:transform .65s;transform-origin:bottom}
+.display:hover .mac-case {transform:rotateX(-4deg)}
+@media(max-width:1000px){.display{grid-row:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.display,.display:hover .mac-case{transform:none}}

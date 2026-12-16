@@ -107,7 +107,10 @@ export function Atlas({full=false}){
       <p>Each tower is one day of my GitHub activity. Drag to rotate the city or tap a rooftop to inspect a date.</p>
       <div className="numbers"><b>{total.toLocaleString('en-US')}</b> contributions · 52 weeks</div>
       <small>17 Dec 2025 – 15 Dec 2026</small>
-      <a className="primary" href={full?'https://github.com/starkbbk':'/github'}>{full?'Visit GitHub':'Explore in 3D'}<Icon name="out"/></a>
+      <div className="atlas-actions">
+        <a className="primary" href={full?'https://github.com/starkbbk':'/github'}>{full?'Visit GitHub':'Explore in 3D'}<Icon name="out"/></a>
+        <a className="source" href="#more">Projects <Icon name="down" size={16}/></a>
+      </div>
     </div>
     <Terrain full={full}/>
   </section>

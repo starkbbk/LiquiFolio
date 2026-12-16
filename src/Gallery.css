@@ -1,0 +1,79 @@
+.gallery,.lab .gallery {
+  position:relative;
+  padding-block:clamp(95px,13svh,168px) clamp(65px,11svh,145px);
+  border-bottom:1px solid var(--line);
+}
+.gallery-head,.gallery-head a,.visit,.medium {display:flex;align-items:center}
+.gallery-head {justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:clamp(27px,4.7svh,64px)}
+.gallery-head h2 {margin:14px 0 0 -.046em;font-size:clamp(50px,5.4vw,110px);line-height:1.05}
+.gallery-head a {gap:11px;font-size:15px;font-weight:610;min-height:46px}
+.gallery-head a svg:last-child {color:var(--accent)}
+.gallery-head a:hover {color:var(--accent);transform:translateY(-3px)}
+.exhibits {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:clamp(14px,1.35vw,36px)}
+.sculptures {position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.exhibit {
+  display:flex;position:relative;flex-direction:column;isolation:isolate;overflow:hidden;
+  --gutter:clamp(18px,1.55vw,36px);
+  background:#0b1625;
+  border-radius:20px;border:1px solid #c2d3ff24;
+  transition:border-color .5s,box-shadow .5s;
+}
+.edition {
+  position:absolute;top:var(--gutter);left:var(--gutter);font:12px var(--mono);letter-spacing:.13em;
+  color:var(--tone);
+}
+.model {
+  position:relative;isolation:isolate;
+  height:clamp(230px,18.5vw,435px);
+  display:grid;place-items:center;
+  background:radial-gradient(ellipse at 47% 54%,color-mix(in srgb,var(--tone) 25%,transparent),transparent 64%);
+  z-index:-1;
+}
+.model:before,.model:after {
+  content:'';position:absolute;inset:0;z-index:-1;
+}
+.model:before {
+  background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--tone) 23%,transparent) 1px,transparent 1px) 0 0/19px 19px;
+  mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);
+}
+.model:after {
+  background:radial-gradient(ellipse 31% 4% at 50% 94%,#030715b8,transparent);
+}
+.model img {width:100%;height:100%;object-fit:contain;position:absolute}
+.rendered img {visibility:hidden}
+.caption {padding:clamp(14px,1.1vw,26px) var(--gutter) 24px;flex:1}
+.medium {gap:.65em;color:var(--tone);font-size:11px}
+.medium:before {content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.caption h3 {font-size:clamp(23px,1.72vw,42px);line-height:1.13;letter-spacing:-.047em;margin:12px 0;font-weight:645}
+.caption p {color:#b7c6d9;line-height:1.54;font-size:clamp(14px,1.01vw,20px);font-weight:420;text-wrap:pretty}
+.visit {border-top:1px solid #eff6ff20;margin-inline:var(--gutter);justify-content:space-between;padding-block:18px;font-size:clamp(14px,.98vw,19px);font-weight:620}
+.visit svg {color:var(--tone);transition:transform .35s}
+.on-view .caption>*,.on-view .visit,.on-view .edition {
+  animation:exhibit-in .62s cubic-bezier(.15,.7,.22,1) both;
+  animation-delay:calc(var(--index)*60ms + var(--wait,0ms));
+}
+.on-view h3 {--wait:60ms}
+.on-view p {--wait:110ms}
+.on-view .visit {--wait:155ms}
+@keyframes exhibit-in {from{opacity:0;transform:perspective(600px) translateY(20px) rotateX(-12deg)}}
+.exhibit:is(:hover,:focus-visible) {border-color:color-mix(in srgb,var(--tone),transparent 35%);box-shadow:0 0 42px color-mix(in srgb,var(--tone) 9%,transparent)}
+.exhibit:is(:hover,:focus-visible) .visit {color:var(--tone)}
+.exhibit:is(:hover,:focus-visible) .visit svg {transform:translate(3px,-3px)}
+.gallery .credit {margin-top:24px;font-size:13px;font-weight:450;line-height:1.6;color:#a0afc3}
+@media(max-width:1160px){
+  .exhibits {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .model {height:clamp(220px,29vw,335px)}
+  .exhibit {--gutter:clamp(20px,2.7vw,33px)}
+  .caption h3 {font-size:clamp(25px,2.75vw,33px)}
+  .caption p {font-size:16px}
+}
+@media(max-width:680px){
+  .gallery-head {flex-direction:column;align-items:flex-start;gap:9px;margin-bottom:16px}
+  .gallery-head h2 {font-size:clamp(39px,10.8vw,66px)}
+  .gallery-head a {font-size:14px;gap:9px}
+  .exhibits {grid-template-columns:1fr;gap:25px}
+  .exhibit {--gutter:6vw;--index:0!important}
+  .model {height:min(64vw,335px)}
+  .caption h3 {font-size:clamp(27px,6.2vw,39px)}
+  .caption p {font-size:clamp(15px,3.6vw,18px)}
+}

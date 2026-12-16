@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Icon, Socials } from './Controls'
 import Crossing from './Crossing'
 import { makeWalk } from './walk'
-import Monitor from './Monitor'
+import Mac from './Mac'
 
 const featured = [
   {
@@ -42,6 +42,7 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
     const movie = view.querySelector('.cut video')
     const cut = movie.parentElement
     const walk = makeWalk(view)
+    const mac = view.querySelector('.mac-case').style
     const title = view.querySelector('h1').style
     const summary = view.querySelector('.summary').style
     let cycles
@@ -93,7 +94,9 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
       if (y<=aboutY) {
         const progress = limit(slide/2)
         desk.transform = reduced ? 'none' : 'scale('+round(1+(1-approaching)*.85+progress*.075)+')'
-        view.style.setProperty('--track', round(limit((slide+.45)/2.9)))
+        const pitch = (1-approaching)*-7 + Math.sin(progress*2*Math.PI)*1.55
+        const yaw = Math.sin(progress*4*Math.PI)*2.3
+        mac.transform = reduced ? 'none' : 'rotateX('+round(pitch)+'deg) rotateY('+round(yaw)+'deg)'
       }
       const contact = reduced ? 1 : smooth((y-endY+height)/height)
       if (lastContact!==contact) {
@@ -179,7 +182,7 @@ function Projects({index,hidden}) {
     <div className="desk" aria-hidden="true">
       <div className="desk-plane">
         <img src="/studio.webp" alt="" width="1920" height="819" fetchPriority="low"/>
-        <div className="screen"><div key={index}><Monitor index={index}/></div></div>
+        <Mac index={index}/>
         <div className="lamp"/>
         <div className="steam"><i/><i/><i/></div>
       </div>

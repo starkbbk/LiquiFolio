@@ -22,12 +22,13 @@ function TitleBar({ index }) {
 function ActionNode({ x, y, name, tint, children }) {
   return (
     <g transform={`translate(${x} ${y})`}>
+      <rect x="-56" y="-44" width="112" height="98" rx="23" fill={tint} opacity=".48"/>
       <rect x="-56" y="-49" width="112" height="98" rx="23" fill="#121930" />
       <rect x="-56" y="-49" width="112" height="98" rx="23" fill={tint} fillOpacity=".13" stroke={tint} strokeWidth="2.5" />
-      <g fill="none" stroke={tint} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+      <g className="monitor-icon" style={{animationDelay: (x+y)/1800+'s'}} fill="none" stroke={tint} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
         {children}
       </g>
-      <text y="81" fontSize="24" textAnchor="middle" fontWeight="700">{name}</text>
+      <text className="monitor-label" y="83" fontSize="24" textAnchor="middle" fontWeight="700">{name}</text>
     </g>
   )
 }
@@ -105,12 +106,12 @@ function Goodstein({ id }) {
       <text x="47" y="107" fontSize="27" fontWeight="700">Goodstein sequence</text>
       <text x="47" y="144" className="monitor-mono" fill="#ffb17a" style={{ fontSize: 23 }}>4 = 2² → 3³ − 1 = 26</text>
       <path d={line + 'V329H64Z'} fill={`url(#${id})`} />
-      <path d={line} fill="none" stroke="#ff9557" strokeWidth="5" strokeLinejoin="round" />
+      <path d={line} pathLength="1" className="monitor-trend" fill="none" stroke="#ff9557" strokeWidth="5" strokeLinejoin="round" />
       {points.map(({ x, y, n }, i) => (
         <g key={n} transform={`translate(${x} ${y})`} textAnchor="middle">
           <circle r="21" fill="#ff974a" className="monitor-halo" style={{ animationDelay: `${i * .65 - 3}s` }} />
           <circle r="8" fill="#ffae60" stroke="#fff1ca" strokeWidth="3" />
-          <text y="-20" fontSize="28" fontWeight="780">{n}</text>
+          <text className="monitor-label" style={{animationDelay: i*.13+"s"}} y="-20" fontSize="28" fontWeight="780">{n}</text>
           <text y={365 - y} className="monitor-mono" fill="#abbcd9">{i}</text>
         </g>
       ))}
@@ -149,7 +150,7 @@ function Transcript({ id }) {
       <g transform="translate(42 292)">
         <path d="M0 -12H22M0 -4H22M0 4H14" stroke="#66dec9" strokeWidth="3" strokeLinecap="round" />
         <text x="38" y="4" fill="#82e7d9" className="monitor-mono">Transcript</text>
-        <text y="56" fontSize="34" fontWeight="620">
+        <text y="56" textLength="408" lengthAdjust="spacingAndGlyphs" fontSize="34" fontWeight="620">
           The sun sets over <tspan fill="#79eee1">Kanpur.</tspan>
         </text>
         <rect x="422" y="22" width="3" height="40" fill="#a5ece6" className="monitor-caret" />
