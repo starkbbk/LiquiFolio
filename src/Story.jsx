@@ -1,3 +1,4 @@
+import { loadFilm } from './film'
 import { useEffect, useState } from 'react'
 import { Icon, Socials } from './Controls'
 import Crossing from './Crossing'
@@ -73,7 +74,7 @@ function useTimeline(stage, reduced, setChapter, setIndex) {
         cut.style.opacity = reduced?0:smooth((trip-.48)/.095)*(1-smooth((trip-.82)/.14))
         cut.style.transform = 'scale('+(1+zoom*1.65)+')'
         if (!reduced && trip>.2 && trip<.98) {
-          if (!movie.src) { movie.preload = 'auto'; movie.src='/studio-loop.mp4'; movie.load() }
+          loadFilm(movie)
           if (movie.readyState>0 && Math.abs(movie.currentTime-movieTime*7.7)>.055) movie.currentTime=movieTime*7.7
         }
         title.transform = 'translateX('+(-p*24)+'%)'

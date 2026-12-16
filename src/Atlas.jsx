@@ -1,3 +1,4 @@
+import { loadFilm } from './film'
 import { useEffect, useRef, useState } from 'react'
 import days from './year.json'
 import { Icon } from './Controls'
@@ -117,16 +118,21 @@ export function Coding({reduced}) {
   useEffect(()=>{
     const el=ref.current
     const observe=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting && !el.poster) el.poster='/code.webp'
       if(entry.isIntersecting&&!reduced){
-        if(!el.src) el.src='/studio-loop.mp4'
+        if(!el.src) loadFilm(el)
         el.play().catch(()=>{})
       }else el.pause()
     })
+    const resume = () => {
+      if (!reduced && el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0) el.play().catch(()=>{})
+    }
+    el.addEventListener('loadeddata',resume)
     observe.observe(el)
-    return ()=>observe.disconnect()
+    return ()=>{observe.disconnect();el.removeEventListener('loadeddata',resume)}
   },[reduced])
   return <figure className="portrait reveal">
-    <video ref={ref} loop muted playsInline preload="none" poster="/code.webp" aria-label="Illustrated programmer writing a workflow in a rainy night studio"/>
+    <video ref={ref} loop muted playsInline preload="none" aria-label="Illustrated programmer writing a workflow in a rainy night studio"/>
     <figcaption className="micro"><span className="pin"/> Kanpur, India</figcaption>
   </figure>
 }
