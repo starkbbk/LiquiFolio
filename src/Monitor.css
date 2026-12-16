@@ -1,0 +1,74 @@
+.monitor-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  fill: #f3f6ff;
+  font-family: Manrope, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.monitor-mono {
+  font: 500 20px var(--mono, monospace);
+}
+
+.monitor-signal {
+  stroke: #fffcf0;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 100;
+  stroke-dashoffset: -48;
+  animation: monitor-route 2.5s ease-in-out infinite;
+}
+
+.monitor-halo {
+  opacity: .2;
+  animation: monitor-ripple 4.4s ease-out infinite;
+}
+
+.monitor-meter {
+  transform-origin: 0 170px;
+  animation: monitor-meter .95s ease-in-out infinite alternate;
+}
+
+.monitor-playhead {
+  animation: monitor-head 8s linear -2.6s infinite;
+}
+
+.monitor-caret {
+  animation: monitor-blink 1.25s steps(1) infinite;
+}
+
+@keyframes monitor-route {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  5% { opacity: 1; }
+  52% { stroke-dashoffset: -98; opacity: 1; }
+  54%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@keyframes monitor-ripple {
+  0% { opacity: .54; transform: scale(.6); }
+  26%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes monitor-meter {
+  from { transform: scaleY(.6); }
+  to { transform: scaleY(1.12); }
+}
+
+@keyframes monitor-head {
+  0% { transform: translateX(-308px); opacity: 0; }
+  6%, 93% { opacity: .94; }
+  100% { transform: translateX(308px); opacity: 0; }
+}
+
+@keyframes monitor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor-art * {
+    animation: none !important;
+  }
+}

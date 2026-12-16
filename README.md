@@ -1,16 +1,13 @@
-# React + Vite
+# Shivanand Verma
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Portfolio](https://portfolio.starkbbk.com/) built with React and Vite.
 
-Currently, two official plugins are available:
+The rooftop, studio and train station are original AI-generated illustrations. The monitor graphics use animated SVG, and the optional soundtrack is synthesized with Web Audio. Native scroll position drives the transitions. Visitors can reduce motion or turn on sound independently.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
 
-## React Compiler
+Use Node 22.12 or newer. Install dependencies with `npm ci`, then run `npm run dev`. Run `npm run lint` and `npm run build` before publishing. Use `npm run preview` to check the production build.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Content
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The three featured projects are in `src/Story.jsx` with matching screen graphics in `src/Monitor.jsx`. Additional projects and bio details live in `src/App.jsx`. The artwork and headshot are optimized WebP files in `public/`.
